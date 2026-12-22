@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§ 5–6. Цифровая модель карт</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+<div class="ambient-field"><div class="ambient-blob"></div></div>
+
+<div class="shell">
+  <header class="nav-header">
+    <div class="brand-meta">
+      <span class="brand-dot"></span>
+      <span>ГЕОГРАФИЯ 11 · КАРТОГРАФИЯ</span>
+    </div>
+    <div class="nav-controls">
+      <a href="index.html" class="btn btn-outline">Главная</a>
+      <a href="gis5_6.html" class="btn">§ 5–6</a>
+      <a href="gis7_8.html" class="btn btn-outline">§ 7–8</a>
+      <a href="gis9_10.html" class="btn btn-outline">§ 9–10</a>
+      <a href="gis11.html" class="btn btn-outline">§ 11</a>
+      <a href="gis12.html" class="btn btn-outline">§ 12</a>
+      <span class="progress-counter">Баллы: <span id="page-score">0</span> / 100</span>
+      <button class="btn btn-outline" onclick="AtlasCore.resetProgress('gis5_6')">Сброс</button>
+    </div>
+  </header>
+
+  <section class="hero-editorial reveal-block">
+    <div class="hero-kicker">
+      <span class="section-tag">Параграф 5–6</span>
+      <span class="section-tag tag-neutral">Стр. 26–30</span>
+    </div>
+    <h1 class="hero-title">Цифровая модель карт</h1>
+    <p class="hero-lead">Батиметрия Каспийского моря, 5 видов информации таблицы 5, способы создания и классификация цифровых карт (постоянные, нерегулярные, структурные), форматы OGC GML, DTM, САПР, растровый и векторный вывод.</p>
+  </section>
+
+  <hr class="editorial-divider">
+
+  <div class="dossier-layout">
+    <!-- Левая колонка -->
+    <div class="bento-column">
+      <div class="card reveal-block" id="card-map" style="--index: 0;">
+        <span class="section-tag">Карта: Каспий и цифровые сетки · 20 баллов</span>
+        <div class="card-header">Батиметрия Каспия и типы цифровых карт</div>
+        <p class="instruction">На карте Каспийского моря (Рис. 2) и Прикаспия показаны объекты § 5–6: акватория Каспия, векторная береговая линия, регулярная сетка точек (Рис. 3) и орографический уступ (Рис. 4). Нажмите на все 4 маркера:</p>
+        <div class="os-window">
+          <div class="os-chrome">
+            <div class="os-dots"><span></span><span></span><span></span></div>
+            <div class="os-filename">caspian_dtm_grids.map</div>
+          </div>
+          <div id="map-gis56" class="map-viewport"></div>
+        </div>
+        <div class="map-footnote">
+          <span id="map-notice">Откройте и решите все 4 кейса на карте</span>
+          <span class="stat-val" id="map-count">0 / 4</span>
+        </div>
+        <div id="map-alert" class="status-alert"></div>
+      </div>
+
+      <div class="card reveal-block" id="card-raster-vector" style="--index: 1;">
+        <span class="section-tag tag-green">Вывод на экран и слои · 20 баллов</span>
+        <div class="card-header">Растровый vs Векторный вывод и слои (Рис. 5)</div>
+        <p class="instruction">Соберите снизу вверх (от «Реального мира») 5 слоев картографического изображения по рисунку 5 (стр. 29):</p>
+        <div class="pill-box" id="layers5-pool">
+          <span class="pill" onclick="addLayer5(this)">Тематические карты</span>
+          <span class="pill" onclick="addLayer5(this)">Цифровые модели рельефа</span>
+          <span class="pill" onclick="addLayer5(this)">Прочие слои</span>
+          <span class="pill" onclick="addLayer5(this)">Гидрография</span>
+          <span class="pill" onclick="addLayer5(this)">Космическая и аэросьемка</span>
+        </div>
+        <div class="chain-console" id="layers5-console"></div>
+        <div class="btn-row" style="margin-top:8px; margin-bottom:14px;">
+          <button class="btn btn-outline" onclick="resetLayers5()">Сброс слоев</button>
+        </div>
+
+        <div class="field-stack">
+          <div>
+            <label class="field-label">Растровый способ (матрица пикселей прямоугольной и круглой формы):</label>
+            <select id="rv-raster" class="select-box">
+              <option value="">Выберите главный недостаток...</option>
+              <option value="blur">При увеличении масштаба пиксели увеличиваются, и четкость уменьшается</option>
+              <option value="attr">Нельзя отображать цвета на экране</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Векторный способ (метрические кривые линии и фигуры):</label>
+            <select id="rv-vector" class="select-box">
+              <option value="">Выберите особенность метода...</option>
+              <option value="db">Не меняются при масштабировании, но требуют связи с атрибутивными характеристиками в БД</option>
+              <option value="blur">Теряют четкость при любом уменьшении масштаба</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="checkRasterVector()">Проверить слои и способы вывода</button>
+        </div>
+        <div id="rv-alert" class="status-alert"></div>
+      </div>
+    </div>
+
+    <!-- Правая колонка -->
+    <div class="bento-column">
+      <div class="card reveal-block" id="card-table5" style="--index: 0;">
+        <span class="section-tag">Таблица 5 и способы создания · 20 баллов</span>
+        <div class="card-header">1. Виды информации на цифровой карте</div>
+        <p class="instruction">Сопоставьте 5 видов информации из таблицы 5 (стр. 27) с их содержанием:</p>
+        <div class="field-stack">
+          <div class="stat-row">
+            <span><b>Размерная (метрика):</b></span>
+            <select id="t5-dim" class="select-box" style="width:62%;">
+              <option value="">[...]</option>
+              <option value="geod">Геодезические характеристики, рельеф и пространственные координаты объектов</option>
+              <option value="nom">Наименование местности и номенклатура</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span><b>Цифровая информация:</b></span>
+            <select id="t5-dig" class="select-box" style="width:62%;">
+              <option value="">[...]</option>
+              <option value="for">Леса, пастбища, направления залегания водоемов, водоразборов, склонов</option>
+              <option value="rel">Отношение объектов друг к другу</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span><b>Смысловая информация:</b></span>
+            <select id="t5-sem" class="select-box" style="width:62%;">
+              <option value="">[...]</option>
+              <option value="prop">Признаки объектов, параметры инженерных сооружений, геология, данные о лесах</option>
+              <option value="geod">Только высотные системы</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span><b>Структурная информация:</b></span>
+            <select id="t5-str" class="select-box" style="width:62%;">
+              <option value="">[...]</option>
+              <option value="rel">Отношение объектов друг к другу, ж/д линии, здания и сооружения, их конструкция</option>
+              <option value="for">Пастбища и водоразборы</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span><b>Общая информация:</b></span>
+            <select id="t5-gen" class="select-box" style="width:62%;">
+              <option value="">[...]</option>
+              <option value="nom">Наименование местности, координаты, высотные системы, географическая номенклатура</option>
+              <option value="prop">Технические параметры инженерных сооружений</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="editorial-note">Отметьте ровно 4 способа создания цифровых карт из параграфа (стр. 27):</div>
+        <div class="check-list">
+          <label class="check-row"><input type="checkbox" class="cr-chk" value="paper"> Перевод традиционных (бумажных) карт в цифровой формат</label>
+          <label class="check-row"><input type="checkbox" class="cr-chk" value="photo"> Фотограмметрическая обработка данных дистанционного зондирования</label>
+          <label class="check-row"><input type="checkbox" class="cr-chk" value="fake1"> Составление описаний по литературным художественным романам</label>
+          <label class="check-row"><input type="checkbox" class="cr-chk" value="field"> Полевые геодезические тахеометрические и спутниковые съемки</label>
+          <label class="check-row"><input type="checkbox" class="cr-chk" value="cam"> Камеральная обработка данных полевых съемок</label>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" onclick="checkTable5()">Проверить таблицу 5 и способы</button>
+        </div>
+        <div id="table5-alert" class="status-alert"></div>
+      </div>
+
+      <div class="card reveal-block" id="card-table6" style="--index: 1;">
+        <span class="section-tag tag-sand">Таблица 6, стандарты и 3D · 20 баллов</span>
+        <div class="card-header">2. Классификация карт, DTM, GML и САПР</div>
+        <p class="instruction">Укажите признаки 3 типов карт из таблицы 6 и точные международные аббревиатуры (стр. 27–28):</p>
+        <div class="field-stack">
+          <div class="stat-row">
+            <span><b>Постоянные карты</b> (опорные пункты):</span>
+            <select id="t6-const" class="select-box" style="width:60%;">
+              <option value="">[...]</option>
+              <option value="sq">В форме квадрата или равностороннего треугольника</option>
+              <option value="free">Выдаются свободно в зонах неоднородного рельефа</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span><b>Нерегулярные карты:</b></span>
+            <select id="t6-irreg" class="select-box" style="width:60%;">
+              <option value="">[...]</option>
+              <option value="free">Точки выдаются свободно с учетом частоты и плотности в неоднородных зонах</option>
+              <option value="oro">Строго по координатам крупных орографических единиц</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span><b>Структурные карты:</b></span>
+            <select id="t6-struct" class="select-box" style="width:60%;">
+              <option value="">[...]</option>
+              <option value="oro">Точки указываются по координатам крупных орографических единиц рельефа</option>
+              <option value="sq">В форме квадрата</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span>Английская аббревиатура цифровой модели местности:</span>
+            <input type="text" id="t6-dtm" class="text-input stat-input" placeholder="3 буквы">
+          </div>
+          <div class="stat-row">
+            <span>Формат обмена Open Geospatial Consortium (OGC):</span>
+            <input type="text" id="t6-gml" class="text-input stat-input" placeholder="3 буквы">
+          </div>
+          <div class="stat-row">
+            <span>Система автоматического проектирования для 3D-моделирования:</span>
+            <input type="text" id="t6-sapr" class="text-input stat-input" placeholder="4 рус. буквы">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="checkTable6()">Проверить классификацию и стандарты</button>
+        </div>
+        <div id="table6-alert" class="status-alert"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Итоговый тест -->
+  <section class="quiz-section reveal-block">
+    <div class="quiz-intro">
+      <span class="section-tag">Проверка знаний · 20 баллов</span>
+      <h2 class="card-header">Тестовый контроль по § 5–6</h2>
+      <p class="instruction">Ответьте на 10 контрольных вопросов строго по страницам 26–30 учебника.</p>
+    </div>
+    <div id="quiz-gis56"></div>
+  </section>
+
+  <!-- Панель завершения -->
+  <div class="completion-bar reveal-block">
+    <div>
+      <div class="completion-title">Итоги изучения § 5–6</div>
+      <div class="completion-desc">Откройте ведомость для просмотра набранных баллов и итоговой оценки.</div>
+    </div>
+    <button class="btn btn-finish" onclick="AtlasCore.openResultsModal('gis5_6')">Завершить и показать итог</button>
+  </div>
+</div>
+
+<!-- Модальное окно итогов -->
+<div class="modal-backdrop" id="results-modal" onclick="if(event.target===this) AtlasCore.closeResultsModal()">
+  <div class="modal-dialog">
+    <div class="os-chrome">
+      <div class="os-dots"><span></span><span></span><span></span></div>
+      <div class="os-filename">results_gis5_6.log</div>
+      <button class="modal-close-btn" onclick="AtlasCore.closeResultsModal()">Закрыть <kbd>Esc</kbd></button>
+    </div>
+    <div class="modal-body" id="results-modal-body"></div>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script src="quizzes.js"></script>
+<script src="gis5_6.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    AtlasCore.initPage('gis5_6', [
+      { key: 'map', label: 'Карта: батиметрия Каспия и типы сеток', max: 20 },
+      { key: 'table5', label: '1. Таблица 5 и 4 способа создания карт', max: 20 },
+      { key: 'table6', label: '2. Таблица 6, DTM, OGC GML и САПР', max: 20 },
+      { key: 'raster_vector', label: 'Растровый/векторный вывод и 5 слоев (Рис. 5)', max: 20 },
+      { key: 'quiz', label: 'Контрольный тест (10 вопросов)', max: 20 }
+    ]);
+    AtlasCore.renderQuiz('quiz-gis56', QuizRepository.gis5_6, 'gis5_6');
+  });
+</script>
+</body>
+</html>
