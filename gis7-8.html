@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§ 7–8. Методы дистанционного зондирования</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+<div class="ambient-field"><div class="ambient-blob"></div></div>
+
+<div class="shell">
+  <header class="nav-header">
+    <div class="brand-meta">
+      <span class="brand-dot"></span>
+      <span>ГЕОГРАФИЯ 11 · ГЕОИНФОРМАТИКА</span>
+    </div>
+    <div class="nav-controls">
+      <a href="gis7_8.html" class="btn">§ 7–8</a>
+      <a href="gis9_10.html" class="btn btn-outline">§ 9–10</a>
+      <a href="gis11.html" class="btn btn-outline">§ 11</a>
+      <a href="gis12.html" class="btn btn-outline">§ 12</a>
+      <span class="progress-counter">Баллы: <span id="page-score">0</span> / 100</span>
+      <button class="btn btn-outline" onclick="AtlasCore.resetProgress('gis7_8')">Сброс</button>
+    </div>
+  </header>
+
+  <section class="hero-editorial reveal-block">
+    <div class="hero-kicker">
+      <span class="section-tag">Параграф 7–8</span>
+      <span class="section-tag tag-neutral">Стр. 32–36</span>
+    </div>
+    <h1 class="hero-title">Методы дистанционного зондирования</h1>
+    <p class="hero-lead">Пассивное и активное зондирование, спектральные режимы, мировые центры мониторинга (EGNOS, WAAS, MSAS), программа ERDAS Imaging и казахстанские спутники KazEOSat-1 и KazEOSat-2.</p>
+  </section>
+
+  <hr class="editorial-divider">
+
+  <div class="dossier-layout">
+    <!-- Левая колонка -->
+    <div class="bento-column">
+      <div class="card reveal-block" id="card-map" style="--index: 0;">
+        <span class="section-tag">Картографический тренажер · 20 баллов</span>
+        <div class="card-header">География космического мониторинга</div>
+        <p class="instruction">На карте нанесена траектория охвата <b>KazEOSat-1 (Таймыр — север Индии)</b> и 4 ключевых объекта параграфа. Кликните по каждому маркеру и ответьте на вопрос.</p>
+        <div class="os-window">
+          <div class="os-chrome">
+            <div class="os-dots"><span></span><span></span><span></span></div>
+            <div class="os-filename">remote_sensing_centers.map</div>
+          </div>
+          <div id="map-gis78" class="map-viewport"></div>
+        </div>
+        <div class="map-footnote">
+          <span id="map-notice">Откройте все 4 маркера на карте</span>
+          <span class="stat-val" id="map-count">0 / 4</span>
+        </div>
+        <div id="map-alert" class="status-alert"></div>
+      </div>
+
+      <div class="card reveal-block" id="card-centers" style="--index: 1;">
+        <span class="section-tag tag-sand">Мониторинг и Казахстан · 20 баллов</span>
+        <div class="card-header">Центры мониторинга и области РК</div>
+        <p class="instruction">Сопоставьте мировые центры дистанционного мониторинга с их зонами, а также отметьте верные факты о Казахстане:</p>
+        <div class="field-stack">
+          <div class="stat-row">
+            <span><b>EGNOS</b>:</span>
+            <select id="c-egnos" class="select-box" style="width:60%;">
+              <option value="">Выберите...</option>
+              <option value="eu">Европейская геостационарная навигационная накладка</option>
+              <option value="jp">Северная часть Японии и Тихого океана</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span><b>WAAS</b>:</span>
+            <select id="c-waas" class="select-box" style="width:60%;">
+              <option value="">Выберите...</option>
+              <option value="na">Северное полушарие и Северная Атлантика</option>
+              <option value="io">Регион Индийского океана</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span><b>MSAS</b>:</span>
+            <select id="c-msas" class="select-box" style="width:60%;">
+              <option value="">Выберите...</option>
+              <option value="jp">Северная часть Японии и Тихого океана</option>
+              <option value="ao">Восток региона Атлантического океана</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span><b>AORE</b> и <b>IOR</b>:</span>
+            <select id="c-aore" class="select-box" style="width:60%;">
+              <option value="">Выберите...</option>
+              <option value="ok">Восток Атлантического океана (AORE) и Индийский океан (IOR)</option>
+              <option value="no">Южный полюс и Антарктида</option>
+            </select>
+          </div>
+        </div>
+        <div class="editorial-note">Отметьте области Казахстана, с которыми «Казахстан Гарыш Сапары» НЕ заключала договор на космический мониторинг паводков и пожаров (стр. 35):</div>
+        <div class="pill-box" id="kz-regions-pills">
+          <span class="pill" onclick="this.classList.toggle('active')">Акмолинская</span>
+          <span class="pill" onclick="this.classList.toggle('active')">Актюбинская</span>
+          <span class="pill" onclick="this.classList.toggle('active')">Кызылординская</span>
+          <span class="pill" onclick="this.classList.toggle('active')">Мангистауская</span>
+          <span class="pill" onclick="this.classList.toggle('active')">Павлодарская</span>
+          <span class="pill" onclick="this.classList.toggle('active')">Туркестанская</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="checkCentersAndKz()">Проверить центры и области</button>
+        </div>
+        <div id="centers-alert" class="status-alert"></div>
+      </div>
+    </div>
+
+    <!-- Правая колонка -->
+    <div class="bento-column">
+      <div class="card reveal-block" id="card-methods" style="--index: 0;">
+        <span class="section-tag">Теория и терминология · 20 баллов</span>
+        <div class="card-header">1. Виды зондирования, сенсоры и ERDAS</div>
+        <p class="instruction">Подберите точные характеристики методов дистанционного зондирования (стр. 32–33):</p>
+        <div class="field-stack">
+          <div>
+            <label class="field-label">Какой вид зондирования использует специальное излучение (например, радиоволны)?</label>
+            <select id="m-type" class="select-box">
+              <option value="">Выберите вид...</option>
+              <option value="active">Активное зондирование</option>
+              <option value="passive">Пассивное зондирование (использует естественное излучение)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">4 диапазона электромагнитного излучения в параграфе:</label>
+            <select id="m-bands" class="select-box">
+              <option value="">Выберите перечень...</option>
+              <option value="ok">Ультрафиолетовое, инфракрасное, микроволновое, радиодиапазоновое</option>
+              <option value="no">Рентгеновское, гамма-излучение, звуковое, сейсмическое</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Панхроматический режим — это..., а мультиспектральный — это...</label>
+            <select id="m-mode" class="select-box">
+              <option value="">Выберите определение...</option>
+              <option value="ok">Черно-белый вариант / съемка разными цветами</option>
+              <option value="no">Съемка разными цветами / черно-белый вариант</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span>Спутник первых цифровых снимков и год запуска:</span>
+            <input type="text" id="m-landsat" class="text-input stat-input" style="width:150px;" placeholder="LANDSAT 1972">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="checkMethods()">Проверить теорию</button>
+        </div>
+        <div id="methods-alert" class="status-alert"></div>
+      </div>
+
+      <div class="card reveal-block" id="card-satellites" style="--index: 1;">
+        <span class="section-tag tag-green">Таблица 7 и характеристики · 20 баллов</span>
+        <div class="card-header">2. Технические параметры KazEOSat-1 и KazEOSat-2</div>
+        <p class="instruction">Заполните точные технические параметры казахстанских спутников (только числа, без пробелов):</p>
+        <div class="stat-row">
+          <span>Изготовитель спутников (концерн Франции):</span>
+          <select id="s-maker" class="select-box" style="width:55%;">
+            <option value="">Выберите...</option>
+            <option value="airbus">Airbus Defense and Space</option>
+            <option value="oracle">Oracle Corporation</option>
+          </select>
+        </div>
+        <div class="stat-row">
+          <span>Одновременная съемка KazEOSat-2 (км):</span>
+          <input type="text" id="s-swath2" class="text-input stat-input" placeholder="77x77">
+        </div>
+        <div class="stat-row">
+          <span>Покрытие в сутки KazEOSat-1 (км²):</span>
+          <input type="number" id="s-day1" class="text-input stat-input" placeholder="220000">
+        </div>
+        <div class="stat-row">
+          <span>Покрытие в сутки KazEOSat-2 (км²):</span>
+          <input type="number" id="s-day2" class="text-input stat-input" placeholder="1000000">
+        </div>
+        <div class="stat-row">
+          <span>Время повтора съемки обоих спутников (дней):</span>
+          <input type="text" id="s-rep" class="text-input stat-input" placeholder="3-5">
+        </div>
+        <div class="stat-row">
+          <span>Оборотов KazEOSat-1 вокруг Земли за сутки:</span>
+          <input type="number" id="s-orbits" class="text-input stat-input" placeholder="14">
+        </div>
+        <div class="stat-row">
+          <span>Снимков в день на геопорталах МВД/КЧС РК:</span>
+          <input type="number" id="s-portal" class="text-input stat-input" placeholder="2">
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="checkSatellites()">Проверить таблицу 7</button>
+        </div>
+        <div id="sat-alert" class="status-alert"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Итоговый тест -->
+  <section class="quiz-section reveal-block">
+    <div class="quiz-intro">
+      <span class="section-tag">Проверка знаний · 20 баллов</span>
+      <h2 class="card-header">Тестовый контроль по § 7–8</h2>
+      <p class="instruction">Ответьте на 10 вопросов с вариантами ответа (по 2 балла за каждый точный ответ).</p>
+    </div>
+    <div id="quiz-gis78"></div>
+  </section>
+
+  <!-- Панель завершения -->
+  <div class="completion-bar reveal-block">
+    <div>
+      <div class="completion-title">Итоги изучения § 7–8</div>
+      <div class="completion-desc">Откройте ведомость для просмотра набранных баллов и оценки.</div>
+    </div>
+    <button class="btn btn-finish" onclick="AtlasCore.openResultsModal('gis7_8')">Завершить и показать итог</button>
+  </div>
+</div>
+
+<!-- Модальное окно итогов -->
+<div class="modal-backdrop" id="results-modal" onclick="if(event.target===this) AtlasCore.closeResultsModal()">
+  <div class="modal-dialog">
+    <div class="os-chrome">
+      <div class="os-dots"><span></span><span></span><span></span></div>
+      <div class="os-filename">results_gis7_8.log</div>
+      <button class="modal-close-btn" onclick="AtlasCore.closeResultsModal()">Закрыть <kbd>Esc</kbd></button>
+    </div>
+    <div class="modal-body" id="results-modal-body"></div>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script src="quizzes.js"></script>
+<script src="gis7_8.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    AtlasCore.initPage('gis7_8', [
+      { key: 'map', label: 'Карта: география космического мониторинга', max: 20 },
+      { key: 'methods', label: '1. Виды зондирования, сенсоры и LANDSAT', max: 20 },
+      { key: 'satellites', label: '2. Таблица 7: KazEOSat-1 и KazEOSat-2', max: 20 },
+      { key: 'centers', label: 'Центры мониторинга и области РК', max: 20 },
+      { key: 'quiz', label: 'Контрольный тест (10 вопросов)', max: 20 }
+    ]);
+    AtlasCore.renderQuiz('quiz-gis78', QuizRepository.gis7_8, 'gis7_8');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§ 11. Связь ГИС-технологий с науками и отраслями</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+<div class="ambient-field"><div class="ambient-blob"></div></div>
+
+<div class="shell">
+  <header class="nav-header">
+    <div class="brand-meta">
+      <span class="brand-dot"></span>
+      <span>ГЕОГРАФИЯ 11 · ГЕОИНФОРМАТИКА</span>
+    </div>
+    <div class="nav-controls">
+      <a href="gis7_8.html" class="btn btn-outline">§ 7–8</a>
+      <a href="gis9_10.html" class="btn btn-outline">§ 9–10</a>
+      <a href="gis11.html" class="btn">§ 11</a>
+      <a href="gis12.html" class="btn btn-outline">§ 12</a>
+      <span class="progress-counter">Баллы: <span id="page-score">0</span> / 100</span>
+      <button class="btn btn-outline" onclick="AtlasCore.resetProgress('gis11')">Сброс</button>
+    </div>
+  </header>
+
+  <section class="hero-editorial reveal-block">
+    <div class="hero-kicker">
+      <span class="section-tag">Параграф 11</span>
+      <span class="section-tag tag-neutral">Стр. 42–46</span>
+    </div>
+    <h1 class="hero-title">Связь ГИС-технологий с другими науками и отраслями производства</h1>
+    <p class="hero-lead">Шесть смежных наук, матрица проблем (Таблица 9, Рудный Алтай), отраслевое применение ГИС, Oracle, ER Mapper и четыре направления госпрограммы «Цифровой Казахстан».</p>
+  </section>
+
+  <hr class="editorial-divider">
+
+  <div class="dossier-layout">
+    <!-- Левая колонка -->
+    <div class="bento-column">
+      <div class="card reveal-block" id="card-map" style="--index: 0;">
+        <span class="section-tag">Карта задач в Казахстане · 20 баллов</span>
+        <div class="card-header">Применение ГИС и «Цифрового Казахстана» на карте РК</div>
+        <p class="instruction">Нажмите на 4 региональные точки параграфа (Рудный Алтай, Алматы, Нур-Султан, сельхозугодья) и решите задачи по тексту:</p>
+        <div class="os-window">
+          <div class="os-chrome">
+            <div class="os-dots"><span></span><span></span><span></span></div>
+            <div class="os-filename">digital_kazakhstan_gis.map</div>
+          </div>
+          <div id="map-gis11" class="map-viewport"></div>
+        </div>
+        <div class="map-footnote">
+          <span id="map-notice">Ответьте на кейсы всех 4 точек</span>
+          <span class="stat-val" id="map-count">0 / 4</span>
+        </div>
+        <div id="map-alert" class="status-alert"></div>
+      </div>
+
+      <div class="card reveal-block" id="card-digital-kz" style="--index: 1;">
+        <span class="section-tag tag-green">Таблица 10 и разведка · 20 баллов</span>
+        <div class="card-header">Программа «Цифровой Казахстан» и ER Mapper</div>
+        <p class="instruction">Установите соответствие 4 ключевых направлений «Цифрового Казахстана» (табл. 10) и программы разведки ископаемых:</p>
+        <div class="field-stack">
+          <div class="stat-row">
+            <span><b>1-е направление:</b></span>
+            <select id="dk-1" class="select-box" style="width:65%;">
+              <option value="">[...]</option>
+              <option value="transit">Повышение транзитного потенциала через широкополосный интернет</option>
+              <option value="it">Подготовка IT-специалистов</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span><b>2-е направление:</b></span>
+            <select id="dk-2" class="select-box" style="width:65%;">
+              <option value="">[...]</option>
+              <option value="econ">Цифровые технологии в транспорте, логистике, здравоохранении, образовании, с/х, торговле</option>
+              <option value="gov">Качество работы госорганов</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span><b>3-е направление:</b></span>
+            <select id="dk-3" class="select-box" style="width:65%;">
+              <option value="">[...]</option>
+              <option value="gov">Повышение качества работы государственных органов</option>
+              <option value="transit">Транзитный потенциал</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span><b>4-е направление:</b></span>
+            <select id="dk-4" class="select-box" style="width:65%;">
+              <option value="">[...]</option>
+              <option value="it">Подготовка IT-специалистов</option>
+              <option value="econ">Электронная торговля</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span>Программа разведки почв с высокой минерализацией (стр. 46):</span>
+            <input type="text" id="er-mapper" class="text-input stat-input" style="width:140px;" placeholder="ER Mapper">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="checkDigitalKz()">Проверить программу</button>
+        </div>
+        <div id="dk-alert" class="status-alert"></div>
+      </div>
+    </div>
+
+    <!-- Правая колонка -->
+    <div class="bento-column">
+      <div class="card reveal-block" id="card-sciences" style="--index: 0;">
+        <span class="section-tag">Схема 11 и основа ГИС · 20 баллов</span>
+        <div class="card-header">1. Шесть смежных наук и 5 шагов основы ГИС</div>
+        <p class="instruction">Отметьте ровно 6 сфер науки, связанных с ГИС (Схема 11, стр. 42):</p>
+        <div class="pill-box" id="sciences-pills">
+          <span class="pill" onclick="this.classList.toggle('active')">География</span>
+          <span class="pill" onclick="this.classList.toggle('active')">Картография</span>
+          <span class="pill" onclick="this.classList.toggle('active')">Астрономия</span>
+          <span class="pill" onclick="this.classList.toggle('active')">Дистанционное зондирование</span>
+          <span class="pill" onclick="this.classList.toggle('active')">Топография и фотограмметрия</span>
+          <span class="pill" onclick="this.classList.toggle('active')">Информатика</span>
+          <span class="pill" onclick="this.classList.toggle('active')">Математика и статистика</span>
+          <span class="pill" onclick="this.classList.toggle('active')">Психология</span>
+        </div>
+
+        <div class="task-step">
+          <p class="instruction" style="margin-bottom:8px;">Соберите последовательно 5 действий, являющихся основой ГИС (стр. 43):</p>
+          <div class="pill-box" id="basis-pool">
+            <span class="pill" onclick="addBasisStep(this)">Разъяснение</span>
+            <span class="pill" onclick="addBasisStep(this)">Наблюдение</span>
+            <span class="pill" onclick="addBasisStep(this)">Предоставление решения</span>
+            <span class="pill" onclick="addBasisStep(this)">Измерение</span>
+            <span class="pill" onclick="addBasisStep(this)">Описание</span>
+          </div>
+          <div class="chain-console" id="basis-console"></div>
+          <div class="btn-row">
+            <button class="btn" onclick="checkSciencesAndBasis()">Проверить науки и цепочку</button>
+            <button class="btn btn-outline" onclick="resetBasis()">Сброс цепочки</button>
+          </div>
+        </div>
+        <div id="sciences-alert" class="status-alert"></div>
+      </div>
+
+      <div class="card reveal-block" id="card-table9" style="--index: 1;">
+        <span class="section-tag tag-sand">Таблица 9 и отрасли · 20 баллов</span>
+        <div class="card-header">2. Классификация проблем, отрасли и Oracle</div>
+        <p class="instruction">Подберите точные соответствия из таблицы 9, перечня отраслей (стр. 44) и глоссария:</p>
+        <div class="field-stack">
+          <div class="stat-row">
+            <span>Пространственный масштаб Рудного Алтая (табл. 9):</span>
+            <select id="t9-scale" class="select-box" style="width:55%;">
+              <option value="">[...]</option>
+              <option value="global">Глобальные (природно-хозяйственный комплекс)</option>
+              <option value="local">Местные (источник загрязнения)</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span>Проблемы по времени, требующие немедленного исполнения:</span>
+            <select id="t9-time" class="select-box" style="width:55%;">
+              <option value="">[...]</option>
+              <option value="emerg">Чрезвычайные</option>
+              <option value="reg">Режимные (длительный мониторинг)</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span>Место корпорации Oracle среди производителей ПО:</span>
+            <select id="t9-oracle" class="select-box" style="width:55%;">
+              <option value="">[...]</option>
+              <option value="2nd">Второй по величине доходов (после Microsoft)</option>
+              <option value="1st">Единственный разработчик карт в мире</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span>Размещение антенн, ретрансляторов и кабелей связи:</span>
+            <select id="t9-sector" class="select-box" style="width:55%;">
+              <option value="">[...]</option>
+              <option value="tel">В области телекоммуникаций</option>
+              <option value="log">В сфере логистики трубопроводов</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span>Главная функция ГИС-технологии (стр. 43):</span>
+            <select id="t9-main" class="select-box" style="width:55%;">
+              <option value="">[...]</option>
+              <option value="speed">Ускорение принятия решений и оптимизация управления</option>
+              <option value="print">Массовая печать туристических буклетов</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="checkTable9()">Подтвердить классификацию</button>
+        </div>
+        <div id="table9-alert" class="status-alert"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Итоговый тест -->
+  <section class="quiz-section reveal-block">
+    <div class="quiz-intro">
+      <span class="section-tag">Проверка знаний · 20 баллов</span>
+      <h2 class="card-header">Тестовый контроль по § 11</h2>
+      <p class="instruction">Ответьте на 10 вопросов по схемам, таблицам 9–10, отраслям и программам параграфа 11.</p>
+    </div>
+    <div id="quiz-gis11"></div>
+  </section>
+
+  <!-- Панель завершения -->
+  <div class="completion-bar reveal-block">
+    <div>
+      <div class="completion-title">Итоги изучения § 11</div>
+      <div class="completion-desc">Откройте ведомость для просмотра набранных баллов и оценки.</div>
+    </div>
+    <button class="btn btn-finish" onclick="AtlasCore.openResultsModal('gis11')">Завершить и показать итог</button>
+  </div>
+</div>
+
+<!-- Модальное окно итогов -->
+<div class="modal-backdrop" id="results-modal" onclick="if(event.target===this) AtlasCore.closeResultsModal()">
+  <div class="modal-dialog">
+    <div class="os-chrome">
+      <div class="os-dots"><span></span><span></span><span></span></div>
+      <div class="os-filename">results_gis11.log</div>
+      <button class="modal-close-btn" onclick="AtlasCore.closeResultsModal()">Закрыть <kbd>Esc</kbd></button>
+    </div>
+    <div class="modal-body" id="results-modal-body"></div>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script src="quizzes.js"></script>
+<script src="gis11.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    AtlasCore.initPage('gis11', [
+      { key: 'map', label: 'Карта: региональные задачи ГИС в РК', max: 20 },
+      { key: 'sciences', label: '1. Схема 11 (6 наук) и 5 шагов основы ГИС', max: 20 },
+      { key: 'table9', label: '2. Таблица 9, отрасли и Oracle', max: 20 },
+      { key: 'digital_kz', label: 'Таблица 10 («Цифровой Казахстан») и ER Mapper', max: 20 },
+      { key: 'quiz', label: 'Контрольный тест (10 вопросов)', max: 20 }
+    ]);
+    AtlasCore.renderQuiz('quiz-gis11', QuizRepository.gis11, 'gis11');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§ 12. Географическая база данных</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+<div class="ambient-field"><div class="ambient-blob"></div></div>
+
+<div class="shell">
+  <header class="nav-header">
+    <div class="brand-meta">
+      <span class="brand-dot"></span>
+      <span>ГЕОГРАФИЯ 11 · ГЕОИНФОРМАТИКА</span>
+    </div>
+    <div class="nav-controls">
+      <a href="gis7_8.html" class="btn btn-outline">§ 7–8</a>
+      <a href="gis9_10.html" class="btn btn-outline">§ 9–10</a>
+      <a href="gis11.html" class="btn btn-outline">§ 11</a>
+      <a href="gis12.html" class="btn">§ 12</a>
+      <span class="progress-counter">Баллы: <span id="page-score">0</span> / 100</span>
+      <button class="btn btn-outline" onclick="AtlasCore.resetProgress('gis12')">Сброс</button>
+    </div>
+  </header>
+
+  <section class="hero-editorial reveal-block">
+    <div class="hero-kicker">
+      <span class="section-tag">Параграф 12</span>
+      <span class="section-tag tag-neutral">Стр. 46–49</span>
+    </div>
+    <h1 class="hero-title">Географическая база данных</h1>
+    <p class="hero-lead">Ресурсные ГИС, 6 видов базовых карт, структура картографической базы данных, классификация примитивов (точка, линия, полигон), атрибутивные сведения и пространственные модели.</p>
+  </section>
+
+  <hr class="editorial-divider">
+
+  <div class="dossier-layout">
+    <!-- Левая колонка -->
+    <div class="bento-column">
+      <div class="card reveal-block" id="card-map" style="--index: 0;">
+        <span class="section-tag">Карта примитивов БД ГИС · 20 баллов</span>
+        <div class="card-header">Точка, линия, полигон и распределенная БД</div>
+        <p class="instruction">На карте Казахстана построены реальные векторные объекты БД ГИС (Рис. 12): <b>точка</b> (г. Балхаш), <b>линия</b> (трасса), <b>полигон</b> (оз. Балхаш) и <b>узел СУБД</b> (Нур-Султан). Нажмите на каждый из 4 объектов и решите задачу:</p>
+        <div class="os-window">
+          <div class="os-chrome">
+            <div class="os-dots"><span></span><span></span><span></span></div>
+            <div class="os-filename">geodatabase_primitives.map</div>
+          </div>
+          <div id="map-gis12" class="map-viewport"></div>
+        </div>
+        <div class="map-footnote">
+          <span id="map-notice">Кликните на точку, линию, полигон и узел СУБД</span>
+          <span class="stat-val" id="map-count">0 / 4</span>
+        </div>
+        <div id="map-alert" class="status-alert"></div>
+      </div>
+
+      <div class="card reveal-block" id="card-models" style="--index: 1;">
+        <span class="section-tag tag-green">Моделирование и термины · 20 баллов</span>
+        <div class="card-header">Пространственные модели и расшифровка СУБД</div>
+        <p class="instruction">Определите размерность карт и точные понятия из заключительной части § 12 (стр. 47–49):</p>
+        <div class="field-stack">
+          <div>
+            <label class="field-label">Какими моделями пространства являются топографические карты для геодезической основы?</label>
+            <select id="m-topo" class="select-box">
+              <option value="">Выберите...</option>
+              <option value="2d">Двухмерными моделями пространства</option>
+              <option value="1d">Одномерными моделями времени</option>
+              <option value="4d">Четырехмерными моделями атмосферы</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Какие элементы отображаются на трехмерной модели пространства (Рис. 13)?</label>
+            <select id="m-3d" class="select-box">
+              <option value="">Выберите...</option>
+              <option value="relief">Рельеф местности, структурные особенности, разность высоты и гидрография</option>
+              <option value="codes">Только почтовые индексы и телефонные сети</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span>Как расшифровывается аббревиатура <b>СУБД</b>?</span>
+            <input type="text" id="m-subd" class="text-input" style="width:58%;" placeholder="Система управления...">
+          </div>
+          <div class="stat-row">
+            <span>На что направлены <b>ресурсные ГИС</b> (стр. 46)?</span>
+            <select id="m-res" class="select-box" style="width:58%;">
+              <option value="">Выберите...</option>
+              <option value="ok">На систематизацию, оценку, защиту, эффективное использование объектов и прогноз изменений</option>
+              <option value="no">Только на подсчет пассажиропотока в метро</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="checkModels()">Проверить модели</button>
+        </div>
+        <div id="models-alert" class="status-alert"></div>
+      </div>
+    </div>
+
+    <!-- Правая колонка -->
+    <div class="bento-column">
+      <div class="card reveal-block" id="card-base-maps" style="--index: 0;">
+        <span class="section-tag">Картографическая основа · 20 баллов</span>
+        <div class="card-header">1. Базовые карты (6 видов) и госстандарт</div>
+        <p class="instruction">Отметьте ровно 6 видов базовых карт, которые выбираются в зависимости от тематического содержания (стр. 47):</p>
+        <div class="check-list">
+          <label class="check-row"><input type="checkbox" class="bm-chk" value="adm"> Карта административно-территориального деления</label>
+          <label class="check-row"><input type="checkbox" class="bm-chk" value="topo"> Топографические и общегеографические карты</label>
+          <label class="check-row"><input type="checkbox" class="bm-chk" value="cad"> Кадастровые карты и планы</label>
+          <label class="check-row"><input type="checkbox" class="bm-chk" value="fake1"> Карта звездного неба и созвездий</label>
+          <label class="check-row"><input type="checkbox" class="bm-chk" value="photo"> Фотокарты и фотографии местности</label>
+          <label class="check-row"><input type="checkbox" class="bm-chk" value="land"> Ландшафтные карты</label>
+          <label class="check-row"><input type="checkbox" class="bm-chk" value="use"> Карты использования земли для хозяйственных нужд</label>
+          <label class="check-row"><input type="checkbox" class="bm-chk" value="fake2"> Схемы устройства внутренних узлов компьютера</label>
+        </div>
+        <div class="field-stack" style="margin-top:14px;">
+          <div>
+            <label class="field-label">Что является основой формирования ресурсной ГИС и как данные заносятся в БД (стр. 46)?</label>
+            <select id="bm-origin" class="select-box">
+              <option value="">Выберите...</option>
+              <option value="ok">Существующие тематические карты → перевод на цифровую основу → вносятся в виде отдельных слоев</option>
+              <option value="no">Бумажные квитанции → сканируются в один сплошной текстовый документ</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">В каком виде должны быть представлены все сведения в картографической БД (стр. 47)?</label>
+            <select id="bm-codes" class="select-box">
+              <option value="">Выберите...</option>
+              <option value="std">В виде классификационных кодов в соответствии с требованиями государственного стандарта</option>
+              <option value="free">В виде произвольных рисунков без стандартизации</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="checkBaseMaps()">Проверить базовые карты</button>
+        </div>
+        <div id="bm-alert" class="status-alert"></div>
+      </div>
+
+      <div class="card reveal-block" id="card-data-types" style="--index: 1;">
+        <span class="section-tag tag-sand">Виды данных и требования · 20 баллов</span>
+        <div class="card-header">2. Атрибутивные данные и 3 характеристики объектов</div>
+        <p class="instruction">Укажите перевод терминов и главные требования к характеристикам объектов БД ГИС (стр. 48–49):</p>
+        <div class="field-stack">
+          <div class="stat-row">
+            <span>«Атрибутивные» (лат.) / «Семантические» (греч.):</span>
+            <select id="dt-etim" class="select-box" style="width:55%;">
+              <option value="">[...]</option>
+              <option value="ok">«Признак» / «обозначающий» (тематические характеристики)</option>
+              <option value="no">«Точка» / «замкнутая линия»</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span>Главное требование <b>пространственной</b> характеристики:</span>
+            <select id="dt-space" class="select-box" style="width:55%;">
+              <option value="">[...]</option>
+              <option value="acc">Точная передача данных (место в системе координат)</option>
+              <option value="time">Своевременность передачи данных</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span>Главное требование <b>временной</b> характеристики:</span>
+            <select id="dt-time" class="select-box" style="width:55%;">
+              <option value="">[...]</option>
+              <option value="timely">Своевременность передачи данных (устаревшие не имеют значения)</option>
+              <option value="full">Полноценность данных</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span>Главное требование <b>тематической</b> характеристики:</span>
+            <select id="dt-them" class="select-box" style="width:55%;">
+              <option value="">[...]</option>
+              <option value="full">Полноценность данных (экономические, статистические, тех. свойства)</option>
+              <option value="acc">Наличие трехмерного рельефа</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="checkDataTypes()">Проверить характеристики</button>
+        </div>
+        <div id="dt-alert" class="status-alert"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Итоговый тест -->
+  <section class="quiz-section reveal-block">
+    <div class="quiz-intro">
+      <span class="section-tag">Проверка знаний · 20 баллов</span>
+      <h2 class="card-header">Тестовый контроль по § 12</h2>
+      <p class="instruction">Ответьте на 10 контрольных вопросов по базам данных ГИС, примитивам и характеристикам объектов.</p>
+    </div>
+    <div id="quiz-gis12"></div>
+  </section>
+
+  <!-- Панель завершения -->
+  <div class="completion-bar reveal-block">
+    <div>
+      <div class="completion-title">Итоги изучения § 12</div>
+      <div class="completion-desc">Откройте ведомость для просмотра набранных баллов и итоговой оценки.</div>
+    </div>
+    <button class="btn btn-finish" onclick="AtlasCore.openResultsModal('gis12')">Завершить и показать итог</button>
+  </div>
+</div>
+
+<!-- Модальное окно итогов -->
+<div class="modal-backdrop" id="results-modal" onclick="if(event.target===this) AtlasCore.closeResultsModal()">
+  <div class="modal-dialog">
+    <div class="os-chrome">
+      <div class="os-dots"><span></span><span></span><span></span></div>
+      <div class="os-filename">results_gis12.log</div>
+      <button class="modal-close-btn" onclick="AtlasCore.closeResultsModal()">Закрыть <kbd>Esc</kbd></button>
+    </div>
+    <div class="modal-body" id="results-modal-body"></div>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script src="quizzes.js"></script>
+<script src="gis12.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    AtlasCore.initPage('gis12', [
+      { key: 'map', label: 'Карта: точка, линия, полигон и СУБД', max: 20 },
+      { key: 'base_maps', label: '1. Базовые карты (6 видов) и госстандарт', max: 20 },
+      { key: 'data_types', label: '2. Атрибутивные данные и 3 характеристики', max: 20 },
+      { key: 'models', label: 'Пространственные модели, СУБД и ресурсные ГИС', max: 20 },
+      { key: 'quiz', label: 'Контрольный тест (10 вопросов)', max: 20 }
+    ]);
+    AtlasCore.renderQuiz('quiz-gis12', QuizRepository.gis12, 'gis12');
+  });
+</script>
+</body>
+</html>
